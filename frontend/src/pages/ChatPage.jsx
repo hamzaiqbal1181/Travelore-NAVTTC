@@ -155,7 +155,7 @@ const ChatPage = () => {
                 AI Chat
               </h1>
               <p className="text-xs text-gray-400 dark:text-gray-500">
-                Ask anything about Lahore
+                Ask anything about hamza Lahore
               </p>
             </div>
           </div>
