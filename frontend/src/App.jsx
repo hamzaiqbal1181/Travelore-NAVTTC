@@ -1,33 +1,187 @@
-import { Routes, Route } from "react-router-dom";
-import { AppProvider } from "./context/AppContext";
+import {
+  // BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
+import { AppProvider, useAppContext } from "./context/AppContext";
 import Navbar from "./components/layout/Navbar";
 import HomePage from "./pages/HomePage";
-import ChatPage from './pages/ChatPage'
+import ChatPage from "./pages/ChatPage";
 import ExplorePage from "./pages/ExplorePage";
 import MapPage from "./pages/MapPage";
+import AuthPage from "./pages/AuthPage";
+import { Spinner } from "./components/ui/Loader";
 
+// ── Protected Route ────────────────────────────────────────────
+// Redirects to /auth if user is not logged in
+const ProtectedRoute = ({ children }) => {
+  const { isLoggedIn, authLoading } = useAppContext();
 
+  // Wait for Firebase to confirm auth state
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
+        <div className="flex flex-col items-center gap-4">
+          <div className="relative">
+            {/* Outer ring */}
+            <div className="w-16 h-16 rounded-full border-4 border-gray-100 dark:border-gray-800" />
+            {/* Spinning ring */}
+            <div
+              className="
+              absolute inset-0 rounded-full border-4
+              border-transparent border-t-purple-600
+              animate-spin
+            "
+            />
+            {/* Center dot */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />
+            </div>
+          </div>
+          <p className="text-sm text-gray-400 dark:text-gray-500 animate-pulse">
+            Loading Travelore...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
-function App() {
+  // Not logged in — redirect to auth
+  if (!isLoggedIn) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  return children;
+};
+
+// ── Guest Route ────────────────────────────────────────────────
+// Redirects to / if user is already logged in
+// Prevents logged-in users from seeing the auth page
+const GuestRoute = ({ children }) => {
+  const { isLoggedIn, authLoading } = useAppContext();
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
+        <Spinner size="lg" />
+      </div>
+    );
+  }
+
+  // Already logged in — redirect to home
+  if (isLoggedIn) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+};
+
+// ── App Shell ──────────────────────────────────────────────────
+// Navbar is shown on all routes EXCEPT /auth
+const AppShell = () => {
+  const { isLoggedIn, authLoading } = useAppContext();
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+      {/* Show Navbar only when logged in */}
+      {!authLoading && isLoggedIn && <Navbar />}
+
+      <Routes>
+        {/* ── Public route — Auth page ──────────────────── */}
+        <Route
+          path="/auth"
+          element={
+            <GuestRoute>
+              <AuthPage />
+            </GuestRoute>
+          }
+        />
+
+        {/* ── Protected routes ──────────────────────────── */}
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <HomePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/chat"
+          element={
+            <ProtectedRoute>
+              <ChatPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/explore"
+          element={
+            <ProtectedRoute>
+              <ExplorePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/map"
+          element={
+            <ProtectedRoute>
+              <MapPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* ── Catch all — redirect to home ──────────────── */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </div>
+  );
+};
+
+// ── Root App ───────────────────────────────────────────────────
+const App = () => {
   return (
     <AppProvider>
-      <h1 className="text-2xl text-red-500">TAILWIND TEST</h1>
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
-        <Navbar />
-        <main>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/chat" element={<ChatPage />} />
-            <Route path="/explore" element={<ExplorePage />} />
-            <Route path="/map" element={<MapPage />} />
-          </Routes>
-        </main>
-      </div>
+      
+        <AppShell />
+     
     </AppProvider>
   );
-}
+};
 
 export default App;
+// import { Routes, Route } from "react-router-dom";
+// import { AppProvider } from "./context/AppContext";
+// import Navbar from "./components/layout/Navbar";
+// import HomePage from "./pages/HomePage";
+// import ChatPage from './pages/ChatPage'
+// import ExplorePage from "./pages/ExplorePage";
+// import MapPage from "./pages/MapPage";
+
+// function App() {
+//   return (
+//     <AppProvider>
+//       <h1 className="text-2xl text-red-500">TAILWIND TEST</h1>
+//       <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+//         <Navbar />
+//         <main>
+//           <Routes>
+//             <Route path="/" element={<HomePage />} />
+//             <Route path="/chat" element={<ChatPage />} />
+//             <Route path="/explore" element={<ExplorePage />} />
+//             <Route path="/map" element={<MapPage />} />
+//           </Routes>
+//         </main>
+//       </div>
+//     </AppProvider>
+//   );
+// }
+
+// export default App;
 {
   /* <section id="center">
         <div className="hero">

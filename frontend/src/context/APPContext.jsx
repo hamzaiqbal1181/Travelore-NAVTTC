@@ -71,7 +71,10 @@
 // };
 
 // export const useAppContext = () => useContext(AppContext);
+//
+
 import { createContext, useContext, useState, useEffect } from "react";
+import { onAuthChange, logout } from "../services/firebase";
 
 const AppContext = createContext();
 
@@ -79,30 +82,21 @@ export const AppProvider = ({ children }) => {
   // ── Dark Mode ──────────────────────────────────────────────
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem("travelore-darkmode");
-
-    if (saved !== null) {
-      return JSON.parse(saved);
-    }
-
-    // 👉 Fallback to system preference
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    return saved ? JSON.parse(saved) : false;
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-
     if (darkMode) {
-      root.classList.add("dark");
+      document.documentElement.classList.add("dark");
     } else {
-      root.classList.remove("dark");
+      document.documentElement.classList.remove("dark");
     }
-
     localStorage.setItem("travelore-darkmode", JSON.stringify(darkMode));
   }, [darkMode]);
 
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
-  // ── Sidebar (mobile toggle) ────────────────────────────────
+  // ── Sidebar ────────────────────────────────────────────────
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const toggleSidebar = () => setSidebarOpen((prev) => !prev);
 
@@ -117,20 +111,57 @@ export const AppProvider = ({ children }) => {
     setPreferences((prev) => ({ ...prev, [key]: value }));
   };
 
-  // ── Active Category Filter ────────────────────────────────
+  // ── Active Category ────────────────────────────────────────
   const [activeCategory, setActiveCategory] = useState("all");
 
-  // ── Context Value ─────────────────────────────────────────
+  // ── Auth State ─────────────────────────────────────────────
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true); // true until Firebase responds
+
+  useEffect(() => {
+    // Listen to Firebase auth state changes
+    const unsubscribe = onAuthChange((firebaseUser) => {
+      setUser(firebaseUser);
+      setAuthLoading(false);
+    });
+
+    // Cleanup listener on unmount
+    return () => unsubscribe();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setUser(null);
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
+  };
+
+  // ── Global value ───────────────────────────────────────────
   const value = {
+    // Dark mode
     darkMode,
     toggleDarkMode,
+
+    // Sidebar
     sidebarOpen,
     toggleSidebar,
     setSidebarOpen,
+
+    // Preferences
     preferences,
     updatePreference,
+
+    // Category filter
     activeCategory,
     setActiveCategory,
+
+    // Auth
+    user,
+    authLoading,
+    handleLogout,
+    isLoggedIn: !!user,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
