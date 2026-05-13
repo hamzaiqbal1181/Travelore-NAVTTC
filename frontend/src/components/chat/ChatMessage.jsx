@@ -4,12 +4,14 @@ import { CategoryBadge, RatingBadge, FeeBadge } from "../ui/Badge";
 
 // ── Place Card embedded inside AI message ─────────────────────
 const InlinePlaceCard = ({ place }) => (
-  <div className="
+  <div
+    className="
     mt-3 rounded-xl overflow-hidden
     border border-purple-100 dark:border-purple-900/50
     bg-white dark:bg-gray-900
     shadow-sm
-  ">
+  "
+  >
     {/* Place image if available */}
     {place.image_url && (
       <img
@@ -40,8 +42,8 @@ const InlinePlaceCard = ({ place }) => (
 
       {/* Badges row */}
       <div className="flex flex-wrap gap-1.5">
-        {place.rating   && <RatingBadge rating={place.rating}     size="sm" />}
-        {place.entry_fee && <FeeBadge   fee={place.entry_fee}     size="sm" />}
+        {place.rating && <RatingBadge rating={place.rating} size="sm" />}
+        {place.entry_fee && <FeeBadge fee={place.entry_fee} size="sm" />}
       </div>
     </div>
   </div>
@@ -70,10 +72,11 @@ const CopyButton = ({ text }) => {
       "
       aria-label="Copy message"
     >
-      {copied
-        ? <Check className="w-3.5 h-3.5 text-green-500" />
-        : <Copy  className="w-3.5 h-3.5" />
-      }
+      {copied ? (
+        <Check className="w-3.5 h-3.5 text-green-500" />
+      ) : (
+        <Copy className="w-3.5 h-3.5" />
+      )}
     </button>
   );
 };
@@ -88,14 +91,14 @@ const formatTime = (timestamp) => {
 // ── Main ChatMessage Component ─────────────────────────────────
 const ChatMessage = ({ message }) => {
   const {
-    role,        // 'user' | 'assistant'
-    content,     // message text
-    timestamp,   // ISO string or Date
-    places,      // optional array of place objects to show as cards
-    error,       // boolean — did this message fail?
+    role, // 'user' | 'assistant'
+    content, // message text
+    timestamp, // ISO string or Date
+    places, // optional array of place objects to show as cards
+    error, // boolean — did this message fail?
   } = message;
 
-  const isUser      = role === "user";
+  const isUser = role === "user";
   const isAssistant = role === "assistant";
 
   return (
@@ -111,16 +114,18 @@ const ChatMessage = ({ message }) => {
           w-8 h-8 rounded-full shrink-0
           flex items-center justify-center
           shadow-sm
-          ${isUser
-            ? "bg-purple-600"
-            : "bg-gradient-to-br from-purple-500 to-purple-700"
+          ${
+            isUser
+              ? "bg-purple-600"
+              : "bg-gradient-to-br from-purple-500 to-purple-700"
           }
         `}
       >
-        {isUser
-          ? <User className="w-4 h-4 text-white" />
-          : <Bot  className="w-4 h-4 text-white" />
-        }
+        {isUser ? (
+          <User className="w-4 h-4 text-white" />
+        ) : (
+          <Bot className="w-4 h-4 text-white" />
+        )}
       </div>
 
       {/* ── Bubble + Meta ────────────────────────────────────── */}
@@ -139,13 +144,14 @@ const ChatMessage = ({ message }) => {
         <div
           className={`
             relative px-4 py-3 rounded-2xl text-sm leading-relaxed
-            ${isUser
-              ? `
+            ${
+              isUser
+                ? `
                 bg-purple-600 text-white
                 rounded-br-sm
                 shadow-md shadow-purple-500/20
               `
-              : `
+                : `
                 bg-white dark:bg-gray-800
                 text-gray-800 dark:text-gray-100
                 border border-gray-100 dark:border-gray-700
@@ -153,15 +159,30 @@ const ChatMessage = ({ message }) => {
                 shadow-sm
               `
             }
-            ${error
-              ? "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400"
-              : ""
+            ${
+              error
+                ? "border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400"
+                : ""
             }
           `}
         >
           {/* Message text — preserve line breaks */}
           <p className="whitespace-pre-wrap break-words">{content}</p>
-
+          {/* Filtered/restricted message — special styling */}
+          {message.filtered && (
+            <div
+              className="
+    flex items-center gap-2 mt-2 px-3 py-1.5 rounded-lg
+    bg-amber-50 dark:bg-amber-900/20
+    border border-amber-200 dark:border-amber-800
+  "
+            >
+              <span className="text-sm">🗺️</span>
+              <p className="text-xs text-amber-600 dark:text-amber-400 font-medium">
+                Lahore-only mode active
+              </p>
+            </div>
+          )}
           {/* Embedded place cards (AI only) */}
           {isAssistant && places?.length > 0 && (
             <div className="flex flex-col gap-2 mt-2">
@@ -184,9 +205,7 @@ const ChatMessage = ({ message }) => {
           </span>
 
           {/* Copy button — only on assistant messages */}
-          {isAssistant && !error && (
-            <CopyButton text={content} />
-          )}
+          {isAssistant && !error && <CopyButton text={content} />}
         </div>
       </div>
     </div>

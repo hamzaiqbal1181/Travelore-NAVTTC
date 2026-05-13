@@ -4,6 +4,7 @@ import { Menu, Info, X } from "lucide-react";
 import ChatWindow from "../components/chat/ChatWindow";
 import Sidebar from "../components/layout/Sidebar";
 import { useAppContext } from "../context/AppContext";
+import WeatherBanner from "../components/weather/WeatherBanner";
 
 // ── Generate a simple session ID ──────────────────────────────
 const generateSessionId = () =>
@@ -180,7 +181,9 @@ const ChatPage = () => {
 
         {/* ── Chat + Tips layout ────────────────────────────── */}
         <div className="flex flex-1 min-h-0 overflow-hidden">
-
+<div className="px-4 pt-3">
+  <WeatherBanner compact={true} />
+</div>
           {/* ChatWindow */}
           <div className="flex-1 min-w-0 overflow-hidden">
             <ChatWindow

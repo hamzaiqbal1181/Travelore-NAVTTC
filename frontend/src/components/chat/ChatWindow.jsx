@@ -122,6 +122,7 @@ const ChatWindow = ({ sessionId }) => {
         content: data.response,
         timestamp: new Date().toISOString(),
         places: data.places || [], // optional place cards
+        filtered:  data.filtered || false, // was content filtered by moderation?
       };
 
       setMessages((prev) => [...prev, assistantMessage]);

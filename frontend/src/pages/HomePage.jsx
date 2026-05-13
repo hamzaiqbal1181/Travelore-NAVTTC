@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import WeatherBanner from "../components/weather/WeatherBanner";
 import {
   MessageCircle,
   Compass,
@@ -313,7 +314,8 @@ const Hero = ({ onExplore, onChat }) => {
           </div>
 
           {/* Weather widget */}
-          <WeatherWidget />
+          {/* <WeatherWidget /> */}
+          <WeatherBanner compact={true} />
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">

@@ -13,11 +13,13 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     if (import.meta.env.DEV) {
-      console.log(`📤 API Request: ${config.method?.toUpperCase()} ${config.url}`);
+      console.log(
+        `📤 API Request: ${config.method?.toUpperCase()} ${config.url}`,
+      );
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // ── Response Interceptor (global error handling) ──────────────
@@ -42,7 +44,7 @@ api.interceptors.response.use(
     }
 
     return Promise.reject(error.response?.data || error);
-  }
+  },
 );
 
 // ─────────────────────────────────────────────────────────────
@@ -129,6 +131,39 @@ export const getWeather = async () => {
  */
 export const getRecommendations = async (preference, topN = 3) => {
   const res = await api.post("/recommend", { preference, top_n: topN });
+  return res.data;
+};
+// ─────────────────────────────────────────────────────────────
+// 🌤️ WEATHER ENDPOINTS
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Get full weather analysis for Lahore
+ */
+export const getWeatherAnalysis = async () => {
+  const res = await api.get("/weather/current");
+  return res.data;
+};
+
+/**
+ * Get weather-aware place recommendations
+ * @param {string} category
+ * @param {number} topN
+ */
+
+// export const getWeatherRecommendations = async (category = "all", topN = 5) => {
+//   const res = await api.post("/weather/recommendations", {
+//     category,
+//     top_n: topN,
+//   });
+//   return res.data;
+// };
+
+/**
+ * Force refresh weather cache
+ */
+export const refreshWeather = async () => {
+  const res = await api.post("/weather/refresh");
   return res.data;
 };
 
