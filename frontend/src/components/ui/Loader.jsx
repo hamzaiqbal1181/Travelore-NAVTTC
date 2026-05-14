@@ -13,7 +13,7 @@ export const Spinner = ({ size = "md", className = "" }) => {
       className={`
         rounded-full
         border-gray-200 dark:border-gray-700
-        border-t-purple-600 dark:border-t-purple-400
+        border-t-orange-600 dark:border-t-orange-400
         animate-spin
         ${sizes[size]}
         ${className}
@@ -29,7 +29,7 @@ export const PageLoader = ({ message = "Loading..." }) => {
     <div className="
       fixed inset-0 z-50
       flex flex-col items-center justify-center gap-4
-      bg-white/80 dark:bg-gray-950/80
+      bg-white/80 
       backdrop-blur-sm
     ">
       <div className="relative">

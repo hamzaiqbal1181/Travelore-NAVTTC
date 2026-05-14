@@ -101,14 +101,14 @@ const ChatInput = ({
       {showSuggestions && showSugg && (
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-gray-400 dark:text-gray-500 px-1">
+            <p className="text-xs font-medium text-orange-400 dark:text-orange-600 px-1">
               Suggested questions
             </p>
             <button
               onClick={() => setShowSugg(false)}
               className="
-                p-1 rounded text-gray-300 dark:text-gray-600
-                hover:text-gray-500 dark:hover:text-gray-400
+                p-1 rounded text-orange-300 dark:text-orange-600
+                hover:text-orange-500 dark:hover:text-orange-400
                 transition-colors
               "
             >
@@ -125,11 +125,11 @@ const ChatInput = ({
                 className="
                   px-3 py-1.5 rounded-full
                   text-xs font-medium
-                  bg-purple-50 dark:bg-purple-900/20
-                  text-purple-600 dark:text-purple-400
-                  border border-purple-200 dark:border-purple-800
-                  hover:bg-purple-100 dark:hover:bg-purple-900/40
-                  hover:border-purple-300 dark:hover:border-purple-700
+                  bg-orange-50 dark:bg-orange-900/20
+                  text-orange-600 dark:text-orange-400
+                  border border-orange-200 dark:border-orange-800
+                  hover:bg-orange-100 dark:hover:bg-orange-900/40
+                  hover:border-orange-300 dark:hover:border-orange-700
                   disabled:opacity-50 disabled:cursor-not-allowed
                   transition-all duration-200 hover:scale-[1.02]
                 "
@@ -146,9 +146,9 @@ const ChatInput = ({
         className="
         flex items-end gap-2
         p-3 rounded-2xl
-        bg-white dark:bg-gray-800
+        bg-white
         border border-gray-200 dark:border-gray-700
-        focus-within:border-purple-400 dark:focus-within:border-purple-600
+        focus-within:border-orange-400 dark:focus-within:border-orange-600
         focus-within:shadow-md focus-within:shadow-purple-500/10
         transition-all duration-200
         shadow-sm

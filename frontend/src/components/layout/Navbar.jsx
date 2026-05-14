@@ -34,7 +34,7 @@ const UserAvatar = ({ user, size = "sm" }) => {
       <img
         src={user.photoURL}
         alt={user.displayName || "User"}
-        className={`${sizes[size]} rounded-full object-cover ring-2 ring-purple-500/30`}
+        className={`${sizes[size]} rounded-full object-cover ring-2 ring-orange-500/30`}
       />
     );
   }
@@ -53,9 +53,9 @@ const UserAvatar = ({ user, size = "sm" }) => {
     <div
       className={`
       ${sizes[size]} rounded-full shrink-0
-      bg-gradient-to-br from-purple-500 to-purple-700
+      bg-gradient-to-br from-orange-500 to-orange-600
       flex items-center justify-center
-      text-white font-bold ring-2 ring-purple-500/30
+      text-white font-bold ring-2 ring-orange-500/30
     `}
     >
       {initials}
@@ -84,7 +84,7 @@ const UserDropdown = ({ user, onLogout, onClose }) => {
       className="
         absolute right-0 top-full mt-2 z-50
         w-64 rounded-2xl overflow-hidden
-        bg-white dark:bg-gray-900
+        bg-white
         border border-gray-100 dark:border-gray-800
         shadow-xl shadow-black/10
       "
@@ -94,7 +94,7 @@ const UserDropdown = ({ user, onLogout, onClose }) => {
         className="
         flex items-center gap-3 px-4 py-4
         border-b border-gray-100 dark:border-gray-800
-        bg-purple-50 dark:bg-purple-900/20
+        bg-orange-300
       "
       >
         <UserAvatar user={user} size="lg" />
@@ -104,15 +104,15 @@ const UserDropdown = ({ user, onLogout, onClose }) => {
               {user.displayName}
             </p>
           )}
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+          <p className="text-xs text-white truncate">
             {user?.email}
           </p>
           <span
             className="
             mt-1 inline-flex items-center
             px-2 py-0.5 rounded-full
-            bg-purple-100 dark:bg-purple-900/40
-            text-purple-600 dark:text-purple-400
+            bg-orange-400
+            text-white
             text-[10px] font-semibold w-fit
           "
           >
@@ -178,8 +178,9 @@ const Navbar = () => {
     <>
       <nav
         className={`
+          
         fixed top-0 left-0 right-0 z-50
-        bg-white/90 dark:bg-gray-900/90
+        bg-white
         backdrop-blur-md
         border-b border-gray-200 dark:border-gray-800
         transition-all duration-300
@@ -193,9 +194,9 @@ const Navbar = () => {
               <div
                 className="
                 w-9 h-9 rounded-xl
-                bg-gradient-to-br from-purple-500 to-purple-700
+                bg-gradient-to-br from-orange-500 to-orange-600
                 flex items-center justify-center
-                shadow-md shadow-purple-500/30
+                shadow-md shadow-orange-500/30
                 group-hover:scale-110 transition-transform duration-200
               "
               >
@@ -204,7 +205,7 @@ const Navbar = () => {
               <span
                 className="
                 text-xl font-bold
-                bg-gradient-to-r from-purple-600 to-purple-400
+                bg-gradient-to-r from-orange-600 to-orange-400
                 bg-clip-text text-transparent tracking-tight
               "
               >
@@ -213,7 +214,7 @@ const Navbar = () => {
             </NavLink>
 
             {/* ── Desktop Nav Links ────────────────────────── */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-10">
               {navLinks.map(({ path, label, icon: Icon }) => (
                 <NavLink
                   key={path}
@@ -223,8 +224,8 @@ const Navbar = () => {
                     text-sm font-medium transition-all duration-200
                     ${
                       isActive
-                        ? "bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400"
-                        : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100"
+                        ? "bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400"
+                        : "text-gray-600 dark:text-gray-400 hover:bg-orange-100 dark:hover:bg-orange-600 hover:text-gray-900 dark:hover:text-gray-100"
                     }
                   `}
                 >
@@ -233,11 +234,26 @@ const Navbar = () => {
                 </NavLink>
               ))}
             </div>
+            
 
             {/* ── Right Side ───────────────────────────────── */}
             <div className="flex items-center gap-2">
+               {/* CTA */}
+             <NavLink
+                to="/chat"
+                className="
+                  hidden md:flex items-center gap-1.5
+                  px-4 py-2 rounded-lg text-sm font-medium
+                  bg-orange-600 hover:bg-orange-700
+                  text-white shadow-md shadow-orange-500/20
+                  transition-all duration-200 hover:scale-105
+                "
+              >
+                <MessageCircle className="w-4 h-4" />
+                Ask AI
+              </NavLink>
               {/* Dark mode toggle */}
-              <button
+              {/* <button
                 onClick={toggleDarkMode}
                 className="
                   w-9 h-9 rounded-lg flex items-center justify-center
@@ -253,12 +269,14 @@ const Navbar = () => {
                 ) : (
                   <Moon className="w-4 h-4" />
                 )}
-              </button>
+              </button> */}
+
+              
 
               {/* ── Auth Section ─────────────────────────── */}
               {authLoading ? (
                 // Skeleton while Firebase loads
-                <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 animate-pulse" />
+                <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-orange-700 animate-pulse" />
               ) : user ? (
                 // ── Logged in — show avatar + dropdown ────
                 <div className="relative hidden md:block">
@@ -266,7 +284,7 @@ const Navbar = () => {
                     onClick={() => setDropdownOpen((prev) => !prev)}
                     className="
                       flex items-center gap-2 px-2 py-1.5 rounded-xl
-                      hover:bg-gray-100 dark:hover:bg-gray-800
+                      hover:bg-orange-100 dark:hover:bg-orange-600
                       transition-all duration-200
                     "
                   >
@@ -298,8 +316,8 @@ const Navbar = () => {
                   className="
                     hidden md:flex items-center gap-1.5
                     px-4 py-2 rounded-lg text-sm font-medium
-                    bg-purple-600 hover:bg-purple-700
-                    text-white shadow-md shadow-purple-500/20
+                    bg-orange-500 hover:bg-orange-600
+                    text-white shadow-md shadow-orange-500/20
                     transition-all duration-200 hover:scale-105
                   "
                 >
@@ -315,7 +333,7 @@ const Navbar = () => {
                   md:hidden w-9 h-9 rounded-lg
                   flex items-center justify-center
                   text-gray-500 dark:text-gray-400
-                  hover:bg-gray-100 dark:hover:bg-gray-800
+                  hover:bg-orange-400 dark:hover:bg-orange-600
                   transition-all duration-200
                 "
                 aria-label="Toggle menu"
@@ -335,7 +353,7 @@ const Navbar = () => {
           className={`
           md:hidden overflow-hidden transition-all duration-300 ease-in-out
           ${mobileOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"}
-          bg-white dark:bg-gray-900
+          bg-white 
           border-t border-gray-100 dark:border-gray-800
         `}
         >
@@ -350,8 +368,8 @@ const Navbar = () => {
                   text-sm font-medium transition-all duration-200
                   ${
                     isActive
-                      ? "bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400"
-                      : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
+                      ? "bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400"
+                      : "text-gray-600 dark:text-gray-400 hover:bg-orange-400 dark:hover:bg-orange-600"
                   }
                 `}
               >
@@ -402,7 +420,7 @@ const Navbar = () => {
                   className="
                     flex items-center justify-center gap-2
                     px-4 py-3 rounded-xl mx-1
-                    bg-purple-600 hover:bg-purple-700
+                    bg-orange-500 hover:bg-orange-600
                     text-white text-sm font-semibold
                     transition-colors duration-200
                   "

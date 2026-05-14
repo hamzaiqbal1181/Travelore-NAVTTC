@@ -15,9 +15,9 @@ const EmptyState = () => (
       <div
         className="
         w-20 h-20 rounded-3xl
-        bg-gradient-to-br from-purple-500 to-purple-700
+        bg-gradient-to-br from-orange-500 to-orange-700
         flex items-center justify-center
-        shadow-xl shadow-purple-500/30
+        shadow-xl shadow-orange-500/30
       "
       >
         <Bot className="w-10 h-10 text-white" />
@@ -26,7 +26,7 @@ const EmptyState = () => (
         className="
         absolute -top-1 -right-1
         w-7 h-7 rounded-full
-        bg-gradient-to-br from-amber-400 to-orange-500
+        bg-gradient-to-br from-orange-400 to-orange-500
         flex items-center justify-center
         shadow-md
       "
@@ -37,7 +37,7 @@ const EmptyState = () => (
 
     {/* Heading */}
     <div className="flex flex-col gap-2">
-      <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
+      <h2 className="text-2xl font-bold text-orange-400 dark:text-orange-600">
         Ask me about Lahore!
       </h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm leading-relaxed">
@@ -60,9 +60,9 @@ const EmptyState = () => (
           key={tag}
           className="
             px-3 py-1.5 rounded-full text-xs font-medium
-            bg-purple-50 dark:bg-purple-900/20
-            text-purple-600 dark:text-purple-400
-            border border-purple-100 dark:border-purple-800
+            bg-orange-50 dark:bg-orange-900/20
+            text-orange-600 dark:text-orange-400
+            border border-orange-100 dark:border-orange-800
           "
         >
           {tag}
@@ -163,7 +163,7 @@ const ChatWindow = ({ sessionId }) => {
         flex items-center justify-between
         px-5 py-4
         border-b border-gray-100 dark:border-gray-800
-        bg-white dark:bg-gray-900
+        bg-white 
         shrink-0
       "
       >
@@ -172,16 +172,16 @@ const ChatWindow = ({ sessionId }) => {
           <div
             className="
             w-10 h-10 rounded-xl
-            bg-gradient-to-br from-purple-500 to-purple-700
+            bg-gradient-to-br from-orange-400 to-orange-600
             flex items-center justify-center
-            shadow-md shadow-purple-500/20
+            shadow-md shadow-orange-500/20
           "
           >
             <Bot className="w-5 h-5 text-white" />
           </div>
 
           <div>
-            <h2 className="font-semibold text-gray-800 dark:text-gray-100 text-sm">
+            <h2 className="font-semibold text-orange-500  text-sm">
               Travelore AI
             </h2>
             <div className="flex items-center gap-1.5">
@@ -221,7 +221,7 @@ const ChatWindow = ({ sessionId }) => {
           flex-1 overflow-y-auto
           px-4 py-6
           flex flex-col gap-6
-          bg-gray-50 dark:bg-gray-950
+          bg-white
           scroll-smooth
         "
       >
@@ -248,7 +248,7 @@ const ChatWindow = ({ sessionId }) => {
             <div
               className="
               w-8 h-8 rounded-full shrink-0
-              bg-gradient-to-br from-purple-500 to-purple-700
+              bg-gradient-to-br from-orange-400 to-orange-600
               flex items-center justify-center
             "
             >
@@ -278,7 +278,7 @@ const ChatWindow = ({ sessionId }) => {
         className="
         px-4 py-4
         border-t border-gray-100 dark:border-gray-800
-        bg-white dark:bg-gray-900
+        bg-white 
         shrink-0
       "
       >

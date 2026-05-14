@@ -25,7 +25,7 @@ const TipsPanel = ({ onClose }) => {
   return (
     <div className="
       flex flex-col h-full
-      bg-white dark:bg-gray-900
+      bg-white
       border-l border-gray-100 dark:border-gray-800
     ">
       {/* Header */}
@@ -36,8 +36,8 @@ const TipsPanel = ({ onClose }) => {
         shrink-0
       ">
         <div className="flex items-center gap-2">
-          <Info className="w-4 h-4 text-purple-500" />
-          <h3 className="font-semibold text-sm text-gray-800 dark:text-gray-100">
+          <Info className="w-4 h-4 text-orange-500" />
+          <h3 className="font-semibold text-sm text-orange-600 ">
             Tips & Ideas
           </h3>
         </div>
@@ -45,8 +45,8 @@ const TipsPanel = ({ onClose }) => {
           onClick={onClose}
           className="
             w-7 h-7 rounded-lg flex items-center justify-center
-            text-gray-400 hover:text-gray-700 dark:hover:text-gray-200
-            hover:bg-gray-100 dark:hover:bg-gray-800
+            text-gray-400 hover:text-orange-600 dark:hover:text-orange-500
+            hover:bg-orange-400 dark:hover:bg-orange-600
             transition-colors duration-200 lg:hidden
           "
         >
@@ -64,7 +64,7 @@ const TipsPanel = ({ onClose }) => {
             key={i}
             className="
               flex items-start gap-3 p-3 rounded-xl
-              bg-gray-50 dark:bg-gray-800/50
+              bg-white
               border border-gray-100 dark:border-gray-800
             "
           >
@@ -79,10 +79,10 @@ const TipsPanel = ({ onClose }) => {
       {/* Bottom note */}
       <div className="
         px-4 py-3 mx-4 mb-4 rounded-xl
-        bg-purple-50 dark:bg-purple-900/20
-        border border-purple-100 dark:border-purple-800
+        bg-orange-400 dark:bg-orange-600
+        border border-orange-100 dark:border-orange-800
       ">
-        <p className="text-xs text-purple-600 dark:text-purple-400 leading-relaxed">
+        <p className="text-xs text-white  leading-relaxed">
           💡 The AI remembers your conversation — ask follow-up questions naturally!
         </p>
       </div>
@@ -131,7 +131,7 @@ const ChatPage = () => {
         <div className="
           flex items-center justify-between
           px-4 py-3
-          bg-white dark:bg-gray-900
+          bg-white 
           border-b border-gray-100 dark:border-gray-800
           shrink-0
         ">
@@ -152,10 +152,10 @@ const ChatPage = () => {
             </button>
 
             <div>
-              <h1 className="font-semibold text-gray-800 dark:text-gray-100 text-sm">
+              <h1 className="font-semibold text-orange-400 dark:text-orange-600 text-sm">
                 AI Chat
               </h1>
-              <p className="text-xs text-gray-400 dark:text-gray-500">
+              <p className="text-xs text-orange-400 dark:text-orange-600">
                 Ask anything about Lahore
               </p>
             </div>
@@ -169,8 +169,8 @@ const ChatPage = () => {
               text-xs font-medium border
               transition-all duration-200
               ${showTips
-                ? "bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400"
-                : "border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
+                ? "bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800 text-orange-600 dark:text-orange-400"
+                : "border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:bg-orange-400 dark:hover:bg-orange-600"
               }
             `}
           >
@@ -208,7 +208,7 @@ const ChatPage = () => {
             <div className="
               lg:hidden
               absolute inset-0 z-50 top-[calc(4rem+3.25rem)]
-              bg-white dark:bg-gray-900
+              bg-white 
             ">
               <TipsPanel onClose={() => setShowTips(false)} />
             </div>

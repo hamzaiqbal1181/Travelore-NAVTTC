@@ -30,10 +30,10 @@ const budgets = [
   { value: "high", label: "Premium", desc: "Rs. 2000+" },
 ];
 
-const languages = [
-  { value: "en", label: "English", flag: "🇬🇧" },
-  { value: "ur", label: "اردو", flag: "🇵🇰" },
-];
+// const languages = [
+//   { value: "en", label: "English", flag: "🇬🇧" },
+//   { value: "ur", label: "اردو", flag: "🇵🇰" },
+// ];
 
 // ── Reusable Section Header ────────────────────────────────────
 const SectionLabel = ({ children }) => (
@@ -65,7 +65,7 @@ const Sidebar = () => {
       {/* ── Mobile Backdrop ───────────────────────────────────── */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-white backdrop-blur-sm md:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -74,7 +74,7 @@ const Sidebar = () => {
       <aside
         className={`
           fixed top-16 left-0 z-40 h-[calc(100vh-4rem)]
-          w-72 bg-white dark:bg-gray-900
+          w-72 bg-white 
           border-r border-gray-200 dark:border-gray-800
           flex flex-col overflow-y-auto
           transition-transform duration-300 ease-in-out
@@ -92,8 +92,8 @@ const Sidebar = () => {
             onClick={() => setSidebarOpen(false)}
             className="
               w-8 h-8 rounded-lg flex items-center justify-center
-              text-gray-400 hover:text-gray-700 dark:hover:text-gray-200
-              hover:bg-gray-100 dark:hover:bg-gray-800
+              text-gray-400 hover:text-orange-700 dark:hover:text-orange-200
+              hover:bg-orange-100 dark:hover:bg-orange-800
               transition-colors duration-200
             "
           >
@@ -119,17 +119,17 @@ const Sidebar = () => {
                       transition-all duration-200
                       ${
                         isActive
-                          ? "bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400"
-                          : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100"
+                          ? "bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400"
+                          : "text-gray-600 dark:text-gray-400 hover:bg-orange-50 dark:hover:bg-orange-500 hover:text-gray-900 dark:hover:text-gray-100"
                       }
                     `}
                   >
                     <Icon
-                      className={`w-4 h-4 ${isActive ? "text-purple-500" : "text-gray-400"}`}
+                      className={`w-4 h-4 ${isActive ? "text-orange-500" : "text-gray-400"}`}
                     />
                     {label}
                     {isActive && (
-                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-purple-500" />
+                      <span className="ml-auto w-1.5 h-1.5 rounded-full bg-orange-500" />
                     )}
                   </button>
                 );
@@ -156,13 +156,13 @@ const Sidebar = () => {
                       transition-all duration-200 text-left
                       ${
                         isActive
-                          ? "border-purple-400 bg-purple-50 dark:bg-purple-900/20 dark:border-purple-600"
-                          : "border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-700"
+                          ? "border-orange-400 bg-orange-50 dark:bg-orange-900/20 dark:border-orange-600"
+                          : "border-gray-200 dark:border-gray-700 hover:border-orange-300 dark:hover:border-orange-700"
                       }
                     `}
                   >
                     <span
-                      className={`font-medium ${isActive ? "text-purple-600 dark:text-purple-400" : "text-gray-700 dark:text-gray-300"}`}
+                      className={`font-medium ${isActive ? "text-orange-600 dark:text-orange-400" : "text-gray-700 dark:text-gray-300"}`}
                     >
                       {label}
                     </span>
@@ -176,10 +176,10 @@ const Sidebar = () => {
           </section>
 
           {/* ── Divider ─────────────────────────────────────── */}
-          <div className="h-px bg-gray-100 dark:bg-gray-800" />
+          {/* <div className="h-px bg-gray-100 dark:bg-gray-800" /> */}
 
           {/* ── Language ────────────────────────────────────── */}
-          <section>
+          {/* <section>
             <SectionLabel>Language</SectionLabel>
             <div className="flex gap-2">
               {languages.map(({ value, label, flag }) => {
@@ -205,7 +205,7 @@ const Sidebar = () => {
                 );
               })}
             </div>
-          </section>
+          </section> */}
 
           {/* ── Divider ─────────────────────────────────────── */}
           <div className="h-px bg-gray-100 dark:bg-gray-800" />
@@ -221,10 +221,10 @@ const Sidebar = () => {
                 }}
                 className="
                   flex items-center gap-3 px-3 py-2.5 rounded-lg
-                  bg-purple-600 hover:bg-purple-700
+                  bg-orange-400 hover:bg-orange-600
                   text-white text-sm font-medium
                   transition-all duration-200 hover:scale-[1.02]
-                  shadow-md shadow-purple-500/20
+                  shadow-md shadow-orange-500/20
                 "
               >
                 <MessageCircle className="w-4 h-4" />
@@ -239,7 +239,7 @@ const Sidebar = () => {
                   flex items-center gap-3 px-3 py-2.5 rounded-lg
                   border border-gray-200 dark:border-gray-700
                   text-gray-600 dark:text-gray-400
-                  hover:bg-gray-50 dark:hover:bg-gray-800
+                  hover:bg-orange-400 dark:hover:bg-orange-600
                   text-sm font-medium
                   transition-all duration-200
                 "

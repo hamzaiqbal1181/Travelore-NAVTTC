@@ -21,7 +21,7 @@ const MapStatsBar = ({ counts }) => {
     <div className="
       flex items-center gap-3 overflow-x-auto
       px-4 sm:px-6 py-3
-      bg-white dark:bg-gray-900
+      bg-white 
       border-b border-gray-100 dark:border-gray-800
       scrollbar-hide shrink-0
     ">
@@ -31,17 +31,17 @@ const MapStatsBar = ({ counts }) => {
           className="
             flex items-center gap-2
             px-3 py-1.5 rounded-full shrink-0
-            bg-gray-50 dark:bg-gray-800
+            bg-orange-400 dark:bg-orange-600
             border border-gray-100 dark:border-gray-700
           "
         >
           <div className={`w-2 h-2 rounded-full shrink-0 ${color}`} />
-          <span className="text-xs font-medium text-gray-600 dark:text-gray-400">
+          <span className="text-xs font-medium text-white">
             {label}
           </span>
           <span className="
             text-xs font-bold
-            text-gray-800 dark:text-gray-200
+            text-white
           ">
             {value ?? "—"}
           </span>
@@ -56,13 +56,13 @@ const MapInfoBanner = ({ onDismiss }) => (
   <div className="
     flex items-start gap-3
     mx-4 mt-3 px-4 py-3 rounded-xl
-    bg-purple-50 dark:bg-purple-900/20
-    border border-purple-100 dark:border-purple-800
+    bg-orange-50 dark:bg-orange-500/20
+    border border-orange-100 dark:border-orange-800
     shrink-0
   ">
-    <Info className="w-4 h-4 text-purple-500 shrink-0 mt-0.5" />
+    <Info className="w-4 h-4 text-orange-500 shrink-0 mt-0.5" />
     <div className="flex-1 min-w-0">
-      <p className="text-xs text-purple-700 dark:text-purple-300 leading-relaxed">
+      <p className="text-xs text-orange-700 dark:text-orange-300 leading-relaxed">
         <span className="font-semibold">Tip: </span>
         Click any marker to see place details. Use the legend to filter by
         category. Press the recenter button to return to Lahore.
@@ -71,8 +71,8 @@ const MapInfoBanner = ({ onDismiss }) => (
     <button
       onClick={onDismiss}
       className="
-        text-xs text-purple-400 dark:text-purple-500
-        hover:text-purple-600 dark:hover:text-purple-300
+        text-xs text-orange-400 dark:text-orange-500
+        hover:text-orange-600 dark:hover:text-orange-300
         font-medium shrink-0 transition-colors
       "
     >
@@ -86,7 +86,7 @@ const PageHeader = ({ onSidebarToggle, totalPlaces }) => (
   <div className="
     flex items-center justify-between
     px-4 sm:px-6 py-4
-    bg-white dark:bg-gray-900
+    bg-white 
     border-b border-gray-100 dark:border-gray-800
     shrink-0
   ">
@@ -109,13 +109,13 @@ const PageHeader = ({ onSidebarToggle, totalPlaces }) => (
       <div className="flex items-center gap-2.5">
         <div className="
           w-8 h-8 rounded-lg shrink-0
-          bg-purple-50 dark:bg-purple-900/20
+          bg-orange-400 dark:bg-orange-600
           flex items-center justify-center
         ">
-          <Map className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+          <Map className="w-4 h-4 text-white" />
         </div>
         <div>
-          <h1 className="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-tight">
+          <h1 className="font-semibold text-orange-400 dark:text-orange-600 text-sm leading-tight">
             Lahore Map
           </h1>
           <p className="text-xs text-gray-400 dark:text-gray-500">
@@ -132,11 +132,11 @@ const PageHeader = ({ onSidebarToggle, totalPlaces }) => (
     <div className="
       hidden sm:flex items-center gap-1.5
       px-3 py-1.5 rounded-lg
-      bg-gray-50 dark:bg-gray-800
+      bg-orange-400 dark:bg-orange-600
       border border-gray-100 dark:border-gray-700
     ">
-      <Layers className="w-3.5 h-3.5 text-gray-400" />
-      <span className="text-xs text-gray-500 dark:text-gray-400">
+      <Layers className="w-3.5 h-3.5 text-white" />
+      <span className="text-xs text-white">
         Toggle legend on map
       </span>
     </div>

@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import statsBgImage from "../assets/fort.jpg";
+import wallImg from "../assets/hammam.jpg";
 import WeatherBanner from "../components/weather/WeatherBanner";
 import {
   MessageCircle,
@@ -356,6 +358,7 @@ const Hero = ({ onExplore, onChat }) => {
 };
 
 // ── Stats Bar ──────────────────────────────────────────────────
+
 const StatsBar = () => (
   <section
     className="
@@ -396,26 +399,36 @@ const StatsBar = () => (
 const FeaturesSection = ({ onNavigate }) => (
   <section
     className="
-    bg-orange-50 dark:bg-orange-300
+    relative overflow-hidden
     py-16 md:py-24
   "
   >
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {/* 2. BACKGROUND IMAGE LAYER */}
+    <div 
+      className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${statsBgImage})` }} 
+    />
+
+    {/* 3. THE OVERLAY (Matches your orange-50 theme with 95% opacity) */}
+    <div className="absolute inset-0 z-10 5" />
+
+    {/* 4. THE CONTENT (Wrapped in a relative div with z-20) */}
+    <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Heading */}
       <div className="text-center mb-12">
-        <p className="text-sm font-semibold text-orange-600 dark:text-orange-400 uppercase tracking-widest mb-2">
+        <p className="text-sm font-semibold text-white uppercase tracking-widest mb-2">
           Everything You Need
         </p>
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100">
           Your Complete Lahore Guide
         </h2>
-        <p className="mt-3 text-orange-600 dark:text-orange-400 max-w-xl mx-auto">
+        <p className="mt-3 text-white max-w-xl mx-auto">
           Three powerful tools to help you explore, discover, and experience the
           best of Lahore.
         </p>
       </div>
 
-      {/* Cards */}
+      {/* Cards (Logic remains exactly the same) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {features.map(({ icon: Icon, color, title, desc, path }) => (
           <div
@@ -468,6 +481,81 @@ const FeaturesSection = ({ onNavigate }) => (
     </div>
   </section>
 );
+// const FeaturesSection = ({ onNavigate }) => (
+//   <section
+//     className="
+//     // bg-orange-50 dark:bg-orange-300
+//     py-16 md:py-24
+//   "
+//   >
+//     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//       {/* Heading */}
+//       <div className="text-center mb-12">
+//         <p className="text-sm font-semibold text-orange-600 dark:text-orange-400 uppercase tracking-widest mb-2">
+//           Everything You Need
+//         </p>
+//         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100">
+//           Your Complete Lahore Guide
+//         </h2>
+//         <p className="mt-3 text-orange-600 dark:text-orange-400 max-w-xl mx-auto">
+//           Three powerful tools to help you explore, discover, and experience the
+//           best of Lahore.
+//         </p>
+//       </div>
+
+//       {/* Cards */}
+//       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+//         {features.map(({ icon: Icon, color, title, desc, path }) => (
+//           <div
+//             key={title}
+//             className="
+//               flex flex-col gap-5 p-6 rounded-2xl
+//               bg-white
+//               shadow-sm hover:shadow-lg hover:shadow-black/5
+//               dark:hover:shadow-black/20
+//               hover:-translate-y-1
+//               transition-all duration-300
+//             "
+//           >
+//             {/* Icon */}
+//             <div
+//               className={`
+//               w-12 h-12 rounded-xl
+//               flex items-center justify-center
+//               ${colorMap[color].icon}
+//             `}
+//             >
+//               <Icon className="w-6 h-6" />
+//             </div>
+
+//             <div className="flex flex-col gap-2 flex-1">
+//               <h3 className="font-bold text-orange-600 dark:text-orange-400">
+//                 {title}
+//               </h3>
+//               <p className="text-sm text-orange-600 dark:text-orange-400 leading-relaxed">
+//                 {desc}
+//               </p>
+//             </div>
+
+//             <button
+//               onClick={() => onNavigate(path)}
+//               className={`
+//                 flex items-center justify-center gap-2
+//                 px-4 py-2.5 rounded-xl text-sm font-medium
+//                 shadow-md transition-all duration-200
+//                 hover:scale-[1.02] active:scale-[0.98]
+//                 ${colorMap[color].btn}
+//               `}
+//             >
+//               Get Started
+//               <ArrowRight className="w-4 h-4" />
+//             </button>
+//           </div>
+//         ))}
+//       </div>
+//     </div>
+//   </section>
+// );
 
 // ── Popular Places Preview ─────────────────────────────────────
 const PopularPlaces = ({ onExplore }) => {
@@ -593,34 +681,50 @@ const PopularPlaces = ({ onExplore }) => {
 };
 
 // ── CTA Banner ─────────────────────────────────────────────────
+
+
 const CTABanner = ({ onChat }) => (
   <section
     className="
-    bg-orange-50 dark:bg-orange-300
-    py-16
+    relative overflow-hidden
+    py-20 md:py-24
   "
   >
+    {/* 2. BACKGROUND IMAGE LAYER */}
+    <div 
+      className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: `url(${wallImg})` }} 
+    />
+
+    {/* 3. THE OVERLAY (Using a vibrant orange gradient to make the white text pop) */}
+    <div className="absolute inset-0 z-10 " />
+
+    {/* 4. THE CONTENT (Logic and items remain exactly the same) */}
     <div
       className="
+      relative z-20
       max-w-3xl mx-auto px-4 sm:px-6 lg:px-8
       text-center flex flex-col items-center gap-6
     "
     >
-      <h2 className="text-3xl font-bold text-white">
+      <h2 className="text-3xl md:text-4xl font-bold text-white drop-shadow-md">
         Ready to Explore Lahore?
       </h2>
-      <p className="text-orange-500 leading-relaxed">
+      
+      {/* Changed text-orange-500 to text-orange-50 for better readability on the dark background */}
+      <p className="text-orange-50 font-medium leading-relaxed">
         Chat with our AI assistant and get personalized recommendations,
         real-time information, and answers to all your Lahore travel questions.
       </p>
+
       <button
         onClick={onChat}
         className="
           flex items-center gap-2
           px-8 py-3.5 rounded-xl
-          bg-white text-orange-500
-          font-semibold text-sm
-          shadow-xl hover:shadow-2xl
+          bg-white text-orange-600
+          font-bold text-sm
+          shadow-xl hover:shadow-orange-900/20
           hover:scale-105 transition-all duration-200
         "
       >
@@ -631,6 +735,44 @@ const CTABanner = ({ onChat }) => (
     </div>
   </section>
 );
+// const CTABanner = ({ onChat }) => (
+//   <section
+//     className="
+//     bg-orange-50 dark:bg-orange-300
+//     py-16
+//   "
+//   >
+//     <div
+//       className="
+//       max-w-3xl mx-auto px-4 sm:px-6 lg:px-8
+//       text-center flex flex-col items-center gap-6
+//     "
+//     >
+//       <h2 className="text-3xl font-bold text-white">
+//         Ready to Explore Lahore?
+//       </h2>
+//       <p className="text-orange-500 leading-relaxed">
+//         Chat with our AI assistant and get personalized recommendations,
+//         real-time information, and answers to all your Lahore travel questions.
+//       </p>
+//       <button
+//         onClick={onChat}
+//         className="
+//           flex items-center gap-2
+//           px-8 py-3.5 rounded-xl
+//           bg-white text-orange-500
+//           font-semibold text-sm
+//           shadow-xl hover:shadow-2xl
+//           hover:scale-105 transition-all duration-200
+//         "
+//       >
+//         <MessageCircle className="w-4 h-4" />
+//         Start Chatting Now
+//         <ArrowRight className="w-4 h-4" />
+//       </button>
+//     </div>
+//   </section>
+// );
 
 // ── Footer ─────────────────────────────────────────────────────
 const Footer = () => (

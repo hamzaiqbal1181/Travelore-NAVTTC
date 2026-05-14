@@ -87,30 +87,30 @@ const AIHintBanner = ({ onDismiss }) => (
   <div className="
     flex items-center gap-3
     px-4 py-3 rounded-xl
-    bg-gradient-to-r from-purple-50 to-purple-100/50
-    dark:from-purple-900/20 dark:to-purple-900/10
-    border border-purple-100 dark:border-purple-900/40
+    bg-gradient-to-r from-orange-50 to-orange-100/50
+    dark:from-orange-900/20 dark:to-orange-900/10
+    border border-orange-100 dark:border-orange-900/40
   ">
     <div className="
       w-8 h-8 rounded-lg shrink-0
-      bg-purple-100 dark:bg-purple-900/30
+      bg-orange-100 dark:bg-orange-900/30
       flex items-center justify-center
     ">
-      <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+      <Sparkles className="w-4 h-4 text-orange-600 dark:text-orange-400" />
     </div>
     <div className="flex-1 min-w-0">
-      <p className="text-sm font-medium text-purple-700 dark:text-purple-300">
+      <p className="text-sm font-medium text-orange-700 dark:text-orange-300">
         AI Recommendations Enabled
       </p>
-      <p className="text-xs text-purple-500 dark:text-purple-400 mt-0.5">
+      <p className="text-xs text-orange-500 dark:text-orange-400 mt-0.5">
         Click any place card to get AI travel tips, similar places, nearby spots and budget breakdown
       </p>
     </div>
     <button
       onClick={onDismiss}
       className="
-        text-purple-400 hover:text-purple-600
-        dark:text-purple-500 dark:hover:text-purple-300
+        text-orange-400 hover:text-orange-600
+        dark:text-orange-500 dark:hover:text-orange-300
         shrink-0 transition-colors duration-200
       "
     >
@@ -195,10 +195,10 @@ const PlacesGrid = ({ onViewDetails, onChatAbout }) => {
         <div className="
           flex-1 flex items-center gap-2.5
           px-4 py-2.5 rounded-xl
-          bg-white dark:bg-gray-900
+          bg-white 
           border border-gray-200 dark:border-gray-700
-          focus-within:border-purple-400 dark:focus-within:border-purple-600
-          focus-within:shadow-md focus-within:shadow-purple-500/10
+          focus-within:border-orange-400 dark:focus-within:border-orange-600
+          focus-within:shadow-md focus-within:shadow-orange-500/10
           transition-all duration-200 shadow-sm
         ">
           <Search className="w-4 h-4 text-gray-400 shrink-0" />
@@ -232,8 +232,8 @@ const PlacesGrid = ({ onViewDetails, onChatAbout }) => {
               border text-sm font-medium
               transition-all duration-200 shadow-sm
               ${showSort
-                ? "border-purple-400 dark:border-purple-600 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400"
-                : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:border-purple-300 dark:hover:border-purple-700"
+                ? "border-orange-400 dark:border-orange-600 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400"
+                : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:border-orange-300 dark:hover:border-orange-700"
               }
             `}
           >
@@ -246,7 +246,7 @@ const PlacesGrid = ({ onViewDetails, onChatAbout }) => {
             <div className="
               absolute right-0 top-full mt-2 z-10
               w-44 rounded-xl overflow-hidden
-              bg-white dark:bg-gray-900
+              bg-white 
               border border-gray-100 dark:border-gray-800
               shadow-xl shadow-black/10
             ">
@@ -258,7 +258,7 @@ const PlacesGrid = ({ onViewDetails, onChatAbout }) => {
                     w-full text-left px-4 py-2.5 text-sm
                     transition-colors duration-150
                     ${sortBy === value
-                      ? "bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 font-medium"
+                      ? "bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 font-medium"
                       : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800"
                     }
                   `}
@@ -284,8 +284,8 @@ const PlacesGrid = ({ onViewDetails, onChatAbout }) => {
               px-4 py-2 rounded-full text-sm font-medium
               whitespace-nowrap transition-all duration-200 shrink-0
               ${activeCategory === value
-                ? "bg-purple-600 text-white shadow-md shadow-purple-500/20"
-                : "bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-700 hover:text-purple-600 dark:hover:text-purple-400"
+                ? "bg-orange-600 text-white shadow-md shadow-orange-500/20"
+                : "bg-white dark:bg-orange-400 text-white border border-gray-200 dark:border-gray-700 hover:border-orange-300 dark:hover:border-orange-700 "
               }
             `}
           >
@@ -306,7 +306,7 @@ const PlacesGrid = ({ onViewDetails, onChatAbout }) => {
           {sortBy !== "default" && (
             <button
               onClick={() => setSortBy("default")}
-              className="text-xs text-purple-500 hover:underline"
+              className="text-xs text-orange-500 hover:underline"
             >
               Clear sort
             </button>

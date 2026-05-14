@@ -71,14 +71,14 @@ const fetchWeather = async (force = false) => {
     return (
       <div className="
         flex items-center gap-3 px-4 py-3 rounded-xl
-        bg-gray-50 dark:bg-gray-800
+        bg-white
         border border-gray-100 dark:border-gray-700
         animate-pulse
       ">
-        <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700" />
+        <div className="w-8 h-8 rounded-full " />
         <div className="flex flex-col gap-1 flex-1">
-          <div className="h-3 w-32 rounded bg-gray-200 dark:bg-gray-700" />
-          <div className="h-3 w-48 rounded bg-gray-200 dark:bg-gray-700" />
+          <div className="h-3 w-32 rounded " />
+          <div className="h-3 w-48 " />
         </div>
       </div>
     );
@@ -118,7 +118,7 @@ const fetchWeather = async (force = false) => {
         <div className="flex items-start gap-3 flex-1 min-w-0">
           <div className={`
             w-10 h-10 rounded-xl flex items-center justify-center shrink-0
-            bg-white dark:bg-gray-900 shadow-sm
+            bg-white  shadow-sm
           `}>
             <Icon className={`w-5 h-5 ${style.color}`} />
           </div>
@@ -131,7 +131,7 @@ const fetchWeather = async (force = false) => {
               </span>
               <span className={`
                 text-xs font-medium px-2 py-0.5 rounded-full
-                bg-white dark:bg-gray-900 ${style.color}
+                bg-white ${style.color}
               `}>
                 {weather.label}
               </span>
@@ -158,7 +158,7 @@ const fetchWeather = async (force = false) => {
                     key={cat}
                     className={`
                       text-[10px] font-medium px-1.5 py-0.5 rounded-full capitalize
-                      bg-white dark:bg-gray-900 ${style.color}
+                      bg-white  ${style.color}
                       border ${style.border}
                     `}
                   >
@@ -209,7 +209,7 @@ const fetchWeather = async (force = false) => {
           onClick={onSuggestPlaces}
           className={`
             mt-3 w-full py-2 rounded-lg text-xs font-semibold
-            bg-white dark:bg-gray-900
+            bg-white 
             ${style.color}
             border ${style.border}
             hover:shadow-md transition-all duration-200

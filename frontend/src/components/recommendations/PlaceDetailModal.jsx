@@ -70,7 +70,7 @@ const ReviewCard = ({ review, index }) => {
     <div
       className="
       flex flex-col gap-2 p-3 rounded-xl
-      bg-gray-50 dark:bg-gray-800/50
+      bg-gray-50 
       border border-gray-100 dark:border-gray-800
     "
     >
@@ -125,7 +125,7 @@ const ImageGallery = ({ place }) => {
       <div
         className="
         absolute inset-0
-        bg-gradient-to-t from-black/70 via-black/20 to-transparent
+        bg-gradient-to-t from-black/10 via-black/20 to-transparent
       "
       />
 
@@ -173,7 +173,7 @@ const InfoStrip = ({ place }) => (
     className="
     flex items-center gap-3 flex-wrap
     px-5 py-3
-    bg-gray-50 dark:bg-gray-800/50
+    bg-gray-50 
     border-b border-gray-100 dark:border-gray-800
   "
   >
@@ -181,7 +181,7 @@ const InfoStrip = ({ place }) => (
     {place.entry_fee && <FeeBadge fee={place.entry_fee} />}
     {place.timings && (
       <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
-        <Clock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+        <Clock className="w-3.5 h-3.5 text-orange-400 shrink-0" />
         {place.timings}
       </div>
     )}

@@ -317,7 +317,7 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
       className="
         group flex flex-col
         rounded-2xl overflow-hidden
-        bg-white dark:bg-gray-900
+        bg-white 
         border border-gray-100 dark:border-gray-800
         shadow-sm hover:shadow-xl hover:shadow-black/5
         dark:hover:shadow-black/20
@@ -396,7 +396,7 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
         <div className="absolute bottom-3 right-3">
           <div className="
             flex items-center gap-1 px-2 py-1 rounded-full
-            bg-purple-600/80 backdrop-blur-sm
+            bg-orange-600/80 backdrop-blur-sm
             text-white text-[10px] font-medium
           ">
             <Sparkles className="w-2.5 h-2.5" />
@@ -411,7 +411,7 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
         {/* Name */}
         <h3 className="
           font-bold text-gray-800 dark:text-gray-100 text-base leading-snug
-          group-hover:text-purple-600 dark:group-hover:text-purple-400
+          group-hover:text-orange-600 dark:group-hover:text-orange-400
           transition-colors duration-200
         ">
           {name}
@@ -419,19 +419,19 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
 
         {/* Location */}
         <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
-          <MapPin className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+          <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0" />
           <span className="truncate">{location}</span>
         </div>
 
         {/* Description */}
-        <div className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+        <div className="text-xs text-gray-800 dark:text-gray-00 leading-relaxed">
           <p className={expanded ? "" : "line-clamp-2"}>
             {description}
           </p>
           {description?.length > 100 && (
             <button
               onClick={(e) => { e.stopPropagation(); setExpanded((p) => !p); }}
-              className="text-purple-500 dark:text-purple-400 hover:underline font-medium mt-0.5"
+              className="text-orange-500 dark:text-orange-400 hover:underline font-medium mt-0.5"
             >
               {expanded ? "Show less" : "Read more"}
             </button>
@@ -441,7 +441,7 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
         {/* Timings */}
         {timings && (
           <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
-            <Clock className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+            <Clock className="w-3.5 h-3.5 text-orange-400 shrink-0" />
             <span>{timings}</span>
           </div>
         )}
@@ -469,9 +469,9 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
               border border-gray-200 dark:border-gray-700
               text-xs font-medium
               text-gray-600 dark:text-gray-400
-              hover:bg-gray-50 dark:hover:bg-gray-800
-              hover:border-purple-300 dark:hover:border-purple-700
-              hover:text-purple-600 dark:hover:text-purple-400
+              hover:bg-orange-50 dark:hover:bg-orange-800
+              hover:border-orange-300 dark:hover:border-orange-700
+              hover:text-orange-600 dark:hover:text-orange-400
               transition-all duration-200
             "
           >
@@ -486,10 +486,10 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
               className="
                 flex items-center justify-center gap-1.5
                 px-3 py-2 rounded-lg
-                border border-purple-200 dark:border-purple-800
+                border border-orange-200 dark:border-orange-800
                 text-xs font-medium
-                text-purple-600 dark:text-purple-400
-                hover:bg-purple-50 dark:hover:bg-purple-900/20
+                text-orange-600 dark:text-orange-400
+                hover:bg-orange-50 dark:hover:bg-orange-800
                 transition-all duration-200
               "
             >
@@ -504,7 +504,7 @@ const PlacesCard = ({ place, onChatAbout, onViewDetails }) => {
             className="
               flex-1 flex items-center justify-center gap-1.5
               px-3 py-2 rounded-lg
-              bg-purple-600 hover:bg-purple-700
+              bg-orange-600 hover:bg-orange-700
               text-white text-xs font-semibold
               shadow-md shadow-purple-500/20
               hover:scale-[1.02] active:scale-[0.98]

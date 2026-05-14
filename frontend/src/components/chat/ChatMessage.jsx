@@ -116,8 +116,8 @@ const ChatMessage = ({ message }) => {
           shadow-sm
           ${
             isUser
-              ? "bg-purple-600"
-              : "bg-gradient-to-br from-purple-500 to-purple-700"
+              ? "bg-orange-600"
+              : "bg-gradient-to-br from-orange-500 to-orange-700"
           }
         `}
       >
@@ -147,9 +147,9 @@ const ChatMessage = ({ message }) => {
             ${
               isUser
                 ? `
-                bg-purple-600 text-white
+                bg-orange-600 text-white
                 rounded-br-sm
-                shadow-md shadow-purple-500/20
+                shadow-md shadow-orange-500/20
               `
                 : `
                 bg-white dark:bg-gray-800
